@@ -1,24 +1,10 @@
-﻿document.selection.Replace "lRR","X",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "lR","x",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "RR","F",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "R","f",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "ai","E",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "au","O",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "kh","K",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "gh","G",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "G","N",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "ch","C",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "jh","J",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "Th","W",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "Dh","Q",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "th","T",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "dh","D",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "ph","P",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "bh","B",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "z","S",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "S","z",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "J","Y",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "T","w",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "D","q",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "N","R",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
-document.selection.Replace "ḷ","|",eeFindNext Or eeFindSaveHistory Or eeFindReplaceCase Or eeReplaceAll
+﻿' Harvard-Kyoto to SLP1 for Windows EmEditor (VBScript, 18.4+).
+' Match only original tokens in one case-sensitive Replace All pass.
+' Keep the existing ḷ -> | extension; text outside the pattern is untouched.
+Option Explicit
+Dim pattern, replacement, nFound
+pattern = "lRR|lR(?!R)|RR|ai|au|kh|gh|ch|jh|Th|Dh|th|dh|ph|bh|" & _
+          "R(?!R)|T(?!h)|D(?!h)|[GJNzSḷ]"
+replacement = "\J ({lRR:'X',lR:'x',RR:'F',ai:'E',au:'O',kh:'K',gh:'G',ch:'C',jh:'J',Th:'W',Dh:'Q',th:'T',dh:'D',ph:'P',bh:'B'," & _
+              "R:'f',T:'w',D:'q',G:'N',J:'Y',N:'R',z:'S',S:'z','ḷ':'|'})['\0']"
+nFound = document.selection.Replace(pattern, replacement, eeFindReplaceCase Or eeFindReplaceRegExp Or eeReplaceAll)
