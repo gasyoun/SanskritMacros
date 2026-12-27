@@ -1,6 +1,6 @@
 # SanskritMacros
 
-_Created: 14-06-2026 · Last updated: 11-07-2026_
+_Created: 14-06-2026 · Last updated: 27-12-2026_
 
 Editor and office-suite macros for Sanskrit text processing — EmEditor
 transliteration/encoding converters, MS Excel and MS Word macros, and a few
@@ -86,9 +86,25 @@ R scripts that read the Digital Corpus of Sanskrit (DCS) syllable table and run
 They pull `syllables.dat` from the Heidelberg DCS host at runtime, so they
 require network access and depend on that URL remaining reachable.
 
+## License
+
+The macros and scripts are licensed under the [MIT License](https://github.com/gasyoun/SanskritMacros/blob/master/LICENSE).
+Mihail Bayaryn (Minsk), who wrote the EmEditor converters, agreed to this in
+December 2026. Everybody may use and change them as long as the copyright lines
+stay in place.
+
+The licence does not cover:
+
+- [`Arabic2RomanColumn.txt`](https://github.com/gasyoun/SanskritMacros/blob/master/MSExcel%20Macros/Arabic2Roman/Arabic2RomanColumn.txt),
+  which comes from a [forum thread](http://www.planetaexcel.ru/forum/index.php?PAGE_NAME=read&FID=1&TID=60791);
+- the files in `MSWord Macros/` and `MSExcel Macros/CountLigatures/`: their
+  properties name other people, whose consent is not on record;
+- the dictionary and corpus data inside the workbooks and `60-books.rar`, which
+  keep the terms of their sources (Monier-Williams, Digital Corpus of Sanskrit).
+
 ## Notes
 
-- No LICENSE or CITATION file is present in this repository.
+- No CITATION file is present in this repository.
 - CI is limited to Dependabot: weekly GitHub-Actions updates
   ([`dependabot.yml`](https://github.com/gasyoun/SanskritMacros/blob/master/.github/dependabot.yml))
   auto-merged by
